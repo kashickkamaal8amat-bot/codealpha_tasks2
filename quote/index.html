@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Generator</title>
+
+  <!-- these lines are what make the page installable as an app -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <meta name="theme-color" content="#061A40">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <style>
+    body{
+        font-family:Arial,sans-serif;
+        background:linear-gradient(135deg,#061A40,#0B254F,#122D63);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+    }
+
+    .quote-box{
+        background:#0B254F;
+        padding:35px;
+        border-radius:20px;
+        max-width:520px;
+        text-align:center;
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:0 15px 45px rgba(0,0,0,.45);
+    }
+
+    #quote{
+        font-size:22px;
+        color:#ffffff;
+        line-height:1.6;
+    }
+
+    #author{
+        color:#9FC7FF;
+        font-weight:bold;
+        margin-top:15px;
+        margin-bottom:25px;
+    }
+
+    button{
+        padding:12px 28px;
+        font-size:17px;
+        font-weight:bold;
+        color:white;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        background:linear-gradient(135deg,#00C6FF,#8A2BE2);
+        transition:.3s;
+        box-shadow:0 8px 25px rgba(0,198,255,.35);
+    }
+
+    button:hover{
+        transform:translateY(-3px);
+        box-shadow:0 15px 35px rgba(138,43,226,.45);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quote-box">
+    <p id="quote">Click the button to see a quote!</p>
+    <p id="author"></p>
+    <button onclick="newQuote()">New Quote</button>
+  </div>
+
+  <script>
+    var quotes = [
+      { "text": "The unexamined life is not worth living.", "author": "Socrates" },
+      { "text": "In the middle of difficulty lies opportunity.", "author": "Albert Einstein" },
+      { "text": "What we think, we become.", "author": "Buddha" },
+      { "text": "The only way to do great work is to love what you do.", "author": "Steve Jobs" },
+      { "text": "thu nanae pannadhu tha doubt vena bro quotes the cpy pst" },
+      { "text": "Whatever you are, be a good one.", "author": "Abraham Lincoln" },
+      { "text": "It always seems impossible until it's done.", "author": "Nelson Mandela" },
+      { "text": "The best way to predict the future is to create it.", "author": "Abraham Lincoln" },
+      { "text": "Not all those who wander are lost.", "author": "J.R.R. Tolkien" },
+      { "text": "Everything you can imagine is real.", "author": "Pablo Picasso" },
+      { "text": "The purpose of our lives is to be happy.", "author": "Dalai Lama" },
+      { "text": "Life is what happens when you're busy making other plans.", "author": "John Lennon" },
+      { "text": "Get busy living, or get busy dying.", "author": "Stephen King" },
+      { "text": "Your time is limited, so don't waste it living someone else's life.", "author": "Steve Jobs" },
+      { "text": "Winning isn't everything, but wanting to win is.", "author": "Vince Lombardi" }
+    ];
+
+    function newQuote() {
+      var randomNumber = Math.floor(Math.random() * quotes.length);
+      var selectedQuote = quotes[randomNumber];
+
+      document.getElementById("quote").innerText = selectedQuote.text;
+      document.getElementById("author").innerText = "- " + selectedQuote.author;
+    }
+
+   
+    newQuote();
+
+   
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+
+</body>
+</html>
